@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Delete Event</title>
+  <link rel="stylesheet" href="{% static 'events/style.css' %}">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  
+  <form method="POST" id="deleteForm">
+    {% csrf_token %}
+  </form>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      Swal.fire({
+        title: 'Delete \"{{ event.name }}\"?',
+        text: "This action cannot be undone.",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        confirmButtonText: 'Yes, delete it',
+        cancelButtonText: 'Cancel'
+      }).then((result) => {
+        if (result.isConfirmed) {
+        
+          const form = document.getElementById('deleteForm');
+          form.action = "{% url 'delete_event' event.id %}";
+          form.submit();
+        } else {
+          
+          window.location.href = "{% url 'list_events' %}";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

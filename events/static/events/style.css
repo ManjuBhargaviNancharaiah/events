@@ -1,0 +1,58 @@
+/* add or replace the body rule in events/static/events/style.css */
+body {
+  font-family: Arial, sans-serif;
+  margin: 30px;
+  background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+              url("/static/events/images/bg.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+}
+
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+h1 { color: #f1ebeb; margin-bottom: 16px; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+table th, table td {
+  padding: 10px 8px;
+  border: 1px solid #e3e6ea;
+  text-align: left;
+}
+
+a.btn, button.btn {
+  display: inline-block;
+  padding: 8px 12px;
+  margin-right: 6px;
+  background: #2b7cff;
+  color: white;
+  text-decoration: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+a.btn.secondary {
+  background: #6c757d;
+}
+
+a.btn.small, button.btn.small {
+  padding: 6px 8px;
+  font-size: 0.9em;
+}
+
+a.btn.danger {
+  background: #dc3545;
+}
